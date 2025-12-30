@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PAWMADE - Sipariş Tamamla">
+    <title>PAWMADE - Sipariş Tamamla</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigasyon Barı -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="PAWMADE Logo" class="logo-img">
+                </a>
+            </div>
+
+            <!-- Navigasyon Menüsü -->
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Ana Sayfa</a>
+                </li>
+                <li class="nav-item">
+                    <a href="shop.html" class="nav-link">Mağaza</a>
+                </li>
+                <li class="nav-item">
+                    <a href="cart.html" class="nav-link">
+                        <span class="cart-icon"></span>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" id="loginBtn">Giriş Yap</a>
+                </li>
+                <li class="nav-item user-menu" id="userMenu" style="display: none;">
+                    <span class="user-greeting" id="userGreeting"></span>
+                    <button class="logout-btn" id="logoutBtn">Çıkış</button>
+                </li>
+            </ul>
+
+            <!-- Mobil Menü Butonu -->
+            <div class="nav-toggle" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Başlık -->
+    <section class="checkout-header">
+        <div class="container">
+            <h1 class="page-title">Siparişi Tamamla</h1>
+            <p class="page-subtitle">Sipariş bilgilerinizi kontrol edin</p>
+        </div>
+    </section>
+
+    <!-- Checkout İçerik -->
+    <section class="checkout-section">
+        <div class="container">
+            <div class="checkout-container">
+                <!-- Sipariş Özeti -->
+                <div class="checkout-summary">
+                    <h2 class="checkout-section-title">Sipariş Özeti</h2>
+                    <div class="checkout-items" id="checkoutItems">
+                        <!-- Sepet ürünleri buraya eklenecek -->
+                    </div>
+                    <div class="checkout-totals">
+                        <div class="total-row">
+                            <span>Ara Toplam:</span>
+                            <span id="checkoutSubtotal">₺0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Kargo:</span>
+                            <span id="checkoutShipping">₺0.00</span>
+                        </div>
+                        <div class="total-row total-final">
+                            <span>Toplam:</span>
+                            <span id="checkoutTotal">₺0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teslimat Bilgileri -->
+                <div class="checkout-form-container">
+                    <h2 class="checkout-section-title">Teslimat Bilgileri</h2>
+                    <form class="checkout-form" id="checkoutForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName" class="form-label">Ad *</label>
+                                <input type="text" id="firstName" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName" class="form-label">Soyad *</label>
+                                <input type="text" id="lastName" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">E-posta *</label>
+                            <input type="email" id="email" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Telefon *</label>
+                            <input type="tel" id="phone" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address" class="form-label">Adres *</label>
+                            <textarea id="address" class="form-input form-textarea" rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city" class="form-label">Şehir *</label>
+                                <input type="text" id="city" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="postalCode" class="form-label">Posta Kodu *</label>
+                                <input type="text" id="postalCode" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="paymentMethod" class="form-label">Ödeme Yöntemi *</label>
+                            <select id="paymentMethod" class="form-input" required>
+                                <option value="">Seçiniz</option>
+                                <option value="credit-card">Kredi Kartı</option>
+                                <option value="bank-transfer">Banka Havalesi</option>
+                                <option value="cash-on-delivery">Kapıda Ödeme</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="terms" class="form-checkbox" required>
+                            <label for="terms" class="checkbox-label">
+                                <a href="#" class="link">Kullanım şartlarını</a> ve <a href="#" class="link">gizlilik
+                                    politikasını</a> okudum, kabul ediyorum. *
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-checkout-submit">
+                            Siparişi Onayla
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="images/logo.png" alt="PAWMADE Logo" class="footer-logo">
+                    <p class="footer-text">Patili dostlarınız için en taze ve sağlıklı yaş mama.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-heading">Hızlı Linkler</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        <li><a href="shop.html">Mağaza</a></li>
+                        <li><a href="cart.html">Sepet</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-heading">İletişim</h4>
+                    <p class="footer-text">info@pawmade.com</p>
+                    <p class="footer-text">+90 (555) 123 45 67</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PAWMADE. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+
+    <!-- JavaScript Dosyaları -->
+    <script src="js/main.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/currency.js"></script>
+</body>
+
+</html>
